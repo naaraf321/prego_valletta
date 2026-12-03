@@ -1,0 +1,232 @@
+
+/* ============================================================
+   PREGO BAR & GRILL — MASONRY GALLERY
+   Responsive CSS Masonry Layout
+   ============================================================ */
+
+.prego-gallery {
+  width: 100%;
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.prego-gallery__wrap {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* ============================================================
+   1. GALLERY HEADING
+   ============================================================ */
+
+.prego-gallery__heading {
+  margin-bottom: 42px;
+}
+
+.prego-gallery__eyebrow {
+  display: block;
+  margin-bottom: 14px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  color: var(--color-accent, #b99a62);
+}
+
+.prego-gallery__heading h2 {
+  margin: 0;
+
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+
+  color: var(--color-heading, inherit);
+}
+
+/* ============================================================
+   2. MASONRY GRID
+   ============================================================ */
+
+.prego-gallery__grid {
+  columns: 4;
+  column-gap: 16px;
+  width: 100%;
+}
+
+/* ============================================================
+   3. GALLERY ITEM
+   ============================================================ */
+
+.prego-gallery__item {
+  position: relative;
+
+  display: block;
+  width: 100%;
+
+  margin: 0 0 16px;
+  break-inside: avoid;
+
+  overflow: hidden;
+  border-radius: 10px;
+
+  background: var(--color-surface, #e9e5dd);
+
+  isolation: isolate;
+}
+
+/* ============================================================
+   4. IMAGE CONTAINER
+   ============================================================ */
+
+.prego-gallery__image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Different image proportions for masonry effect */
+
+.prego-gallery__item:nth-child(6n + 1)
+.prego-gallery__image {
+  aspect-ratio: 4 / 5;
+}
+
+.prego-gallery__item:nth-child(6n + 2)
+.prego-gallery__image {
+  aspect-ratio: 4 / 3;
+}
+
+.prego-gallery__item:nth-child(6n + 3)
+.prego-gallery__image {
+  aspect-ratio: 4 / 5;
+}
+
+.prego-gallery__item:nth-child(6n + 4)
+.prego-gallery__image {
+  aspect-ratio: 4 / 3;
+}
+
+.prego-gallery__item:nth-child(6n + 5)
+.prego-gallery__image {
+  aspect-ratio: 4 / 5;
+}
+
+.prego-gallery__item:nth-child(6n)
+.prego-gallery__image {
+  aspect-ratio: 4 / 3;
+}
+
+/* ============================================================
+   5. IMAGE HOVER EFFECT
+   ============================================================ */
+
+.prego-gallery__image img {
+  object-fit: cover;
+  transition:
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 650ms ease;
+}
+
+.prego-gallery__item:hover
+.prego-gallery__image img {
+  transform: scale(1.055);
+}
+
+/* ============================================================
+   6. IMAGE CAPTION
+   ============================================================ */
+
+.prego-gallery__caption {
+  position: absolute;
+  z-index: 2;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 30px 16px 14px;
+
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+
+  color: #fff;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================================
+   7. TABLET
+   ============================================================ */
+
+@media (max-width: 820px) {
+  .prego-gallery {
+    padding: 80px 0;
+  }
+
+  .prego-gallery__grid {
+    columns: 3;
+    column-gap: 12px;
+  }
+
+  .prego-gallery__item {
+    margin-bottom: 12px;
+  }
+}
+
+/* ============================================================
+   8. MOBILE
+   ============================================================ */
+
+@media (max-width: 560px) {
+  .prego-gallery {
+    padding: 65px 0;
+  }
+
+  .prego-gallery__wrap {
+    width: calc(100% - 32px);
+  }
+
+  .prego-gallery__heading {
+    margin-bottom: 28px;
+  }
+
+  .prego-gallery__grid {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .prego-gallery__item {
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+
+  .prego-gallery__caption {
+    padding: 24px 10px 10px;
+    font-size: 10px;
+  }
+}
+
+/* ============================================================
+   9. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .prego-gallery__image img {
+    transition: none;
+  }
+
+  .prego-gallery__item:hover
+  .prego-gallery__image img {
+    transform: none;
+  }
+}
