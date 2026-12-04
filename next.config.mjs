@@ -11,7 +11,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://vercel-speed-insights.vercel.app",
   "frame-src https://app.tableo.com https://www.google.com",
   "media-src 'self'",
   "manifest-src 'self'",
